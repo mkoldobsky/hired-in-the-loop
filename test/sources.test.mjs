@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { norm, decode, strip, US_ONLY, isTracked } from "../sources/lib.mjs";
+import { norm, decode, strip, US_ONLY, regionLocked, isTracked } from "../sources/lib.mjs";
 
 test("norm drops accents, parentheses and punctuation", () => {
   assert.equal(norm("Méndez & Co. (Remote)"), "mendezco");
@@ -23,4 +23,12 @@ test("isTracked matches by company prefix and role containment", () => {
   assert.ok(isTracked({ company: "Acme", role: "Head of Engineering, Platform" }, tracked));
   assert.ok(!isTracked({ company: "Acme", role: "CTO" }, tracked));
   assert.ok(!isTracked({ company: "Other", role: "Head of Engineering" }, tracked));
+});
+
+test("regionLocked catches 'X Only' locations unless they also say worldwide", () => {
+  assert.ok(regionLocked("UK Only"));
+  assert.ok(regionLocked("Remote (US only)"));
+  assert.ok(!regionLocked("Anywhere in the World"));
+  assert.ok(!regionLocked("USA Only | Anywhere in the World"), "a posting listing both is open worldwide");
+  assert.ok(!regionLocked("Europe"));
 });

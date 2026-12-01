@@ -8,6 +8,9 @@ export const strip = (s = "") => decode(decode(s).replace(/<(p|br|li|\/p|\/li|h\
 // Postings that are remote only for one country/region.
 export const US_ONLY = /\bUS[- ]only|remote[^\n]{0,15}\((US|USA|U\.S\.|UK|EU|Canada|US\/Canada|US & Canada)[^)]{0,12}\)/i;
 
+// "UK Only", "USA Only", "Europe Only" (RemoteOK, We Work Remotely), unless it also says anywhere/worldwide.
+export const regionLocked = (loc = "") => (/\bonly\b/i.test(loc) || US_ONLY.test(loc)) && !/anywhere|worldwide/i.test(loc);
+
 // A candidate is already tracked when the company matches (one name starts with the other) and one role contains the other.
 export const isTracked = (c, tracked) => {
   const co = norm(c.company), ro = norm(c.role);
