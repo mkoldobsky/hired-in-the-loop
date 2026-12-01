@@ -7,6 +7,7 @@ AI agents that do the heavy lifting of a job search. **The user makes every deci
 |---|---|
 | `cv/master.json` | **Single source of truth** for the CV (copy from `master.example.json`). Every tailored CV is derived from it. |
 | `cv/render.mjs` | `node cv/render.mjs <cv.json> <out.pdf>` → HTML + PDF (headless Chrome, no dependencies) |
+| `cv/check.mjs` | `node cv/check.mjs applications/<id>` → PDF page count (fails above 2) and the posting's keywords the CV covers/misses |
 | `cv/verify.mjs` | `node cv/verify.mjs <cv.json> --cover <cover.md>` → fails if a tailored CV/cover has numbers, titles, roles, terms or vetoed phrases not in `master.json` |
 | `cv/validate.mjs` | `node cv/validate.mjs [cv.json]` → schema check + what still needs the user's input |
 | `cv/extract-text.mjs` | `node cv/extract-text.mjs <file.docx\|.odt>` → plain text (PDFs are read directly) |

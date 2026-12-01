@@ -27,5 +27,5 @@ Goal: feed `tracker/opportunities.jsonl` with new, deduplicated, scored postings
    - Market bonus from `markets_priority` (−25 to +20)
    - Dealbreakers → score 0 and status `discarded`
 7. Add: `node tracker/tracker.mjs add '{"company":..,"role":..,"url":..,"location":..,"market":"<market from markets_priority>","source":"email-alert|himalayas|hackernews|greenhouse|...","score":N,"score_reason":"one line"}'`
-   and save the description to `applications/<id>/job.md` (title, company, URL, work mode, salary if stated, full description, requirements).
+   and save the description to `applications/<id>/job.md`: first line `# <Role> — <Company>`, then metadata as `- **Key:** value` lines (URL, work mode, salary if stated), then the **full description in its original language** (keyword checks compare it with the CV).
 8. Close with `node tracker/tracker.mjs log "scout: N new, M discarded"` and a short summary for the user (top 5 by score).
