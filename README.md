@@ -48,7 +48,8 @@ cp config/search-profile.example.json config/search-profile.json
    - Either way, check it with `node cv/validate.mjs`.
 2. Edit `config/search-profile.json`: target roles, markets, dealbreakers, score threshold and public sources.
 3. Check the CV renders: `node cv/render.mjs cv/master.json cv/CV.pdf` (set `CHROME_PATH` on Linux/Windows).
-4. Open Claude Code in the folder and say "scout", then "tailor", then review the approval queue.
+4. Check everything is in place: `node doctor.mjs` (or say "doctor" in Claude Code, which also checks the Gmail, Calendar and browser connectors). It lists what's missing and the command to fix each item.
+5. Open Claude Code in the folder and say "scout", then "tailor", then review the approval queue.
 
 Your personal files (`master.json`, `search-profile.json`, the tracker and `applications/`) are git-ignored.
 
