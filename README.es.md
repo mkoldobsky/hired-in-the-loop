@@ -41,7 +41,8 @@ cp config/search-profile.example.json config/search-profile.json
    - En los dos casos, revisalo con `node cv/validate.mjs`.
 2. Editá `config/search-profile.json`: roles, mercados, dealbreakers, umbral y fuentes.
 3. Probá el render: `node cv/render.mjs cv/master.json cv/CV.pdf`.
-4. Abrí Claude Code en la carpeta y pedí "scout", después "tailor", y revisá la cola de aprobación.
+4. Revisá que esté todo: `node doctor.mjs` (o decí "doctor" en Claude Code, que además revisa los conectores de Gmail, Calendar y el navegador). Te dice qué falta y el comando para arreglar cada cosa.
+5. Abrí Claude Code en la carpeta y pedí "scout", después "tailor", y revisá la cola de aprobación.
 
 Tus archivos personales (CV, perfil, tracker y `applications/`) están en `.gitignore`. Los skills están escritos en inglés, pero Claude te habla en tu idioma.
 

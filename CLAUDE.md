@@ -6,6 +6,7 @@ AI agents that do the heavy lifting of a job search. **The user makes every deci
 | Path | What it is |
 |---|---|
 | `cv/master.json` | **Single source of truth** for the CV (copy from `master.example.json`). Every tailored CV is derived from it. |
+| `doctor.mjs` | `node doctor.mjs` → setup check (Node, Chrome, CV, search profile, tracker) with the fix for each missing item. The `doctor` skill adds the connectors. |
 | `cv/render.mjs` | `node cv/render.mjs <cv.json> <out.pdf>` → HTML + PDF (headless Chrome, no dependencies) |
 | `cv/validate.mjs` | `node cv/validate.mjs [cv.json]` → schema check + what still needs the user's input |
 | `cv/extract-text.mjs` | `node cv/extract-text.mjs <file.docx\|.odt>` → plain text (PDFs are read directly) |
