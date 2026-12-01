@@ -45,6 +45,10 @@ cp config/search-profile.example.json config/search-profile.json
 
 Tus archivos personales (CV, perfil, tracker y `applications/`) están en `.gitignore`. Los skills están escritos en inglés, pero Claude te habla en tu idioma.
 
+## Tests
+
+Los scripts tienen tests con el runner que trae Node (sin dependencias): `node --test`. Corren en cada pull request.
+
 ## Licencia
 
 [MIT](LICENSE)

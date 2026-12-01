@@ -9,6 +9,7 @@
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { norm, strip, US_ONLY, isTracked } from "./lib.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const OUT = join(here, "candidates.json");
@@ -26,21 +27,16 @@ if (process.argv.includes("--mark-seen")) {
 const cfgDir = join(here, "..", "config");
 const cfgPath = existsSync(join(cfgDir, "search-profile.json")) ? join(cfgDir, "search-profile.json") : join(cfgDir, "search-profile.example.json");
 const cfg = JSON.parse(readFileSync(cfgPath, "utf8")).public_sources;
-const trackerPath = join(here, "..", "tracker", "opportunities.jsonl");
+const trackerPath = join(process.env.TRACKER_DIR || join(here, "..", "tracker"), "opportunities.jsonl");
 const tracked = existsSync(trackerPath) ? readFileSync(trackerPath, "utf8").split("\n").filter(Boolean).map((l) => JSON.parse(l)) : [];
 const seen = new Set(read(SEEN, []));
 
-const norm = (s = "") => String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/\(.*?\)/g, "").replace(/[^a-z0-9]/g, "");
-const ENT = { amp: "&", lt: "<", gt: ">", quot: '"', nbsp: " ", "#x27": "'", "#39": "'", "#x2F": "/" };
-const decode = (s = "") => s.replace(/&(#?\w+);/g, (m, e) => ENT[e] ?? m);
-const strip = (s = "") => decode(decode(s).replace(/<(p|br|li|\/p|\/li|h\d)[^>]*>/gi, "\n").replace(/<[^>]+>/g, "")).replace(/\n{3,}/g, "\n\n").trim();
 
 // Title filter (which roles you want) and exclusions (other functions that share words with them).
 const ROLE = new RegExp(cfg.title_pattern, "i");
 const NOT_ROLE = new RegExp(cfg.title_exclude_pattern || "$^", "i");
 // Greenhouse/HN locations are free text: they must mention a place you can work from.
 const LOC_OK = new RegExp(cfg.location_pattern, "i");
-const US_ONLY = /\bUS[- ]only|remote[^\n]{0,15}\((US|USA|U\.S\.|UK|EU|Canada|US\/Canada|US & Canada)[^)]{0,12}\)/i;
 
 const get = async (url) => {
   const r = await fetch(url, { headers: { "User-Agent": "Mozilla/5.0 (compatible; job-feed-check)" }, signal: AbortSignal.timeout(25000) });
@@ -103,9 +99,7 @@ let inTracker = 0, alreadySeen = 0;
 for (const c of found) {
   const id = norm(c.company) + "|" + norm(c.role);
   if (uniq.has(id)) continue;
-  const co = norm(c.company), ro = norm(c.role);
-  const dup = tracked.find((t) => { const tc = norm(t.company), tr = norm(t.role); return (co && tc && (tc.startsWith(co) || co.startsWith(tc))) && (tr.includes(ro) || ro.includes(tr)); });
-  if (dup) { inTracker++; uniq.set(id, null); continue; }
+  if (isTracked(c, tracked)) { inTracker++; uniq.set(id, null); continue; }
   if (seen.has(c.key)) { alreadySeen++; uniq.set(id, null); continue; }
   uniq.set(id, c);
 }

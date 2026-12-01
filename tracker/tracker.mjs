@@ -14,8 +14,10 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const here = dirname(fileURLToPath(import.meta.url));
-const DB = join(here, "opportunities.jsonl");
-const LOG = join(here, "log.md");
+// TRACKER_DIR lets tests (and demos) point the tracker at another folder.
+const dir = process.env.TRACKER_DIR || here;
+const DB = join(dir, "opportunities.jsonl");
+const LOG = join(dir, "log.md");
 export const STATUSES = ["found", "drafted", "approved", "applied", "replied", "interview", "offer", "rejected", "discarded"];
 
 const load = () => (existsSync(DB) ? readFileSync(DB, "utf8").split("\n").filter(Boolean).map((l) => JSON.parse(l)) : []);
