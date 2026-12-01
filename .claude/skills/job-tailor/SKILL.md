@@ -20,4 +20,5 @@ description: Builds a tailored CV (JSON + PDF), cover letter and fit analysis fo
 5. `applications/<id>/cover.md`: 180–250 words, in the posting's language. Structure: why this company (something concrete from the posting/site) → 2 proofs with real metrics that map to their needs → close with availability. No clichés ("I am writing to express..."). Sign with the user's name.
 6. `applications/<id>/fit.md`: strong matches, honest gaps and how to address them in an interview.
 7. `node tracker/tracker.mjs set <id> '{"status":"drafted","cv_pdf":"<path>","note":"CV+cover ready"}'`
-8. Show the user **the approval queue**: table with score, company, role, market, link and a one-line summary of the angle. Ask which ones they approve. Only with their explicit OK: `set <id> '{"status":"approved"}'` (or `discarded` for rejected ones).
+8. Show the user **the approval queue**: table with score, company, role, market, link and a one-line summary of the angle. Ask which ones they approve. Only with their explicit OK: `set <id> '{"status":"approved"}'`.
+   For each one they reject, ask **why** in a few words if they didn't say ("too junior", "on-site", "wrong domain", "sales role") and save it: `set <id> '{"status":"discarded","discard_reason":"<their words>"}'`. The scout learns from these.

@@ -9,6 +9,9 @@
 //   node tracker/tracker.mjs find <text>               → search by company/role/url
 //   node tracker/tracker.mjs log '<message>'           → append a line to log.md
 //   node tracker/tracker.mjs stats                     → count by status
+//   node tracker/tracker.mjs reasons                   → why things were discarded, most frequent first (scout reads it)
+//
+// Discarding needs a reason: set <id> '{"status":"discarded","discard_reason":"on-site only"}'.
 import { readFileSync, writeFileSync, appendFileSync, existsSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -48,6 +51,7 @@ switch (cmd) {
     const r = rows.find((x) => x.id === a) ?? die(`Not found: ${a}`);
     const patch = JSON.parse(b);
     if (patch.status && !STATUSES.includes(patch.status)) die(`Invalid status: ${patch.status}`);
+    if (patch.status === "discarded" && r.status !== "discarded" && !(patch.discard_reason ?? "").trim()) die('Discarding needs a reason: add "discard_reason" (a short phrase, e.g. "on-site only", "too junior", "sales role").');
     if (patch.status && patch.status !== r.status) { r.history = [...(r.history ?? []), { at: now(), status: patch.status, note: patch.note }]; log(`🔁 ${r.company} — ${r.role}: ${r.status} → ${patch.status}${patch.note ? ` (${patch.note})` : ""}`); }
     delete patch.note; Object.assign(r, patch, { updated: now() }); save(rows); console.log("OK"); break;
   }
@@ -60,6 +64,17 @@ switch (cmd) {
     break;
   }
   case "stats": { const c = {}; rows.forEach((r) => (c[r.status] = (c[r.status] ?? 0) + 1)); console.log(JSON.stringify(c)); break; }
+  case "reasons": {
+    const c = new Map();
+    rows.filter((r) => r.status === "discarded" && r.discard_reason).forEach((r) => {
+      const k = r.discard_reason.trim().toLowerCase();
+      c.set(k, [...(c.get(k) ?? []), r.company]);
+    });
+    [...c.entries()].sort((x, y) => y[1].length - x[1].length).forEach(([k, cos]) => console.log(`${String(cos.length).padStart(3)}  ${k}  (${cos.slice(-3).join(", ")})`));
+    const missing = rows.filter((r) => r.status === "discarded" && !r.discard_reason).length;
+    if (missing) console.log(`  ${missing} discarded without a reason (older entries)`);
+    break;
+  }
   case "log": log(a); console.log("OK"); break;
-  default: die("Commands: add | set | get | list | find | log | stats");
+  default: die("Commands: add | set | get | list | find | log | stats | reasons");
 }
