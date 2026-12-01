@@ -14,6 +14,7 @@ Buscar trabajo es un segundo trabajo: revisar alertas, leer avisos, adaptar el C
 | **job-scout** | Lee tus alertas por mail y fuentes públicas, puntúa cada aviso contra tu perfil y lo carga en el tracker | Postularte a nada |
 | **job-tailor** | Arma CV a medida (PDF), carta y análisis de fit honesto para los avisos que superan tu umbral | Inventar experiencia, métricas o cargos |
 | **job-apply** | Completa los formularios con el paquete aprobado | Tocar Enviar sin tu OK final, crear cuentas, ingresar contraseñas, resolver CAPTCHAs |
+| **job-referrals** | Para los roles aprobados, busca hasta 3 personas para contactar (equipo que contrata, el probable jefe, un contacto real) y redacta un mensaje corto para cada una | Conectar, seguir o enviar algo; mandar mensajes masivos |
 | **job-inbox** | Revisa respuestas, actualiza estados y redacta borradores con horarios de tu calendario | Enviar un mail |
 | **interview-prep** | Arma un dossier: empresa, matriz de skills, gaps, respuestas STAR con tus historias reales | Inventar un ejemplo que no tenés |
 | **job-status** | Embudo, aprobaciones pendientes, entrevistas, seguimientos | — |

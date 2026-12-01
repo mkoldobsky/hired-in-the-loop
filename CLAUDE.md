@@ -14,12 +14,12 @@ AI agents that do the heavy lifting of a job search. **The user makes every deci
 | `sources/fetch.mjs` | Reads public job sources (Himalayas, HN "Who is hiring?", Greenhouse boards) into `sources/candidates.json` |
 | `test/` | `node --test`: tests of the scripts (no dependencies). Run them after changing any script. |
 | `applications/<id>/` | One folder per opportunity: `job.md`, `cv.json`, `cv.pdf`, `cover.md`, `fit.md`, `emails.md`, `prep.md` |
-| `.claude/skills/` | The agents: `cv-import`, `job-scout`, `job-tailor`, `job-apply`, `job-inbox`, `interview-prep`, `job-status` |
+| `.claude/skills/` | The agents: `cv-import`, `job-scout`, `job-tailor`, `job-apply`, `job-referrals`, `job-inbox`, `interview-prep`, `job-status` |
 
 ## Pipeline
 `found → drafted → approved → applied → replied → interview → offer | rejected | discarded`
 
-scout (daily) → tailor (score ≥ threshold) → **the user approves the batch** → apply → inbox (twice a day) → prep (when an interview is confirmed).
+scout (daily) → tailor (score ≥ threshold) → **the user approves the batch** → apply (+ referrals for senior roles, drafts only) → inbox (twice a day) → prep (when an interview is confirmed).
 
 ## Non-negotiable rules
 1. **Never invent** experience, metrics, skills, titles or dates. Tailored CVs only select, reorder and rephrase what is in `master.json`. If a posting asks for something the user doesn't have, report it as a *gap*; don't add it.

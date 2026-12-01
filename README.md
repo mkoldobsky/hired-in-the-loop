@@ -14,6 +14,7 @@ Looking for a job is a second job: scanning alerts, reading postings, tailoring 
 | **job-scout** | Reads your job-alert emails and public sources, scores each posting against your profile, adds it to the tracker | Submit any application |
 | **job-tailor** | Builds a tailored CV (PDF), cover letter and honest fit analysis for postings above your threshold | Invent experience, metrics or titles |
 | **job-apply** | Fills application forms with the approved package | Click Submit without your final OK, create accounts, enter passwords, solve CAPTCHAs |
+| **job-referrals** | For approved roles, finds up to 3 people worth contacting (hiring team, likely manager, a real connection) and drafts a short message for each | Connect, follow or send anything; message in bulk |
 | **job-inbox** | Checks replies, updates statuses, drafts answers with time slots from your calendar | Send an email |
 | **interview-prep** | Builds an interview dossier: company, skills matrix, gaps, STAR answers from your real stories | Make up an example you don't have |
 | **job-status** | Funnel, pending approvals, interviews, follow-ups due | — |
