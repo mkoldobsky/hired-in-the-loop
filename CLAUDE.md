@@ -7,6 +7,7 @@ AI agents that do the heavy lifting of a job search. **The user makes every deci
 |---|---|
 | `cv/master.json` | **Single source of truth** for the CV (copy from `master.example.json`). Every tailored CV is derived from it. |
 | `cv/render.mjs` | `node cv/render.mjs <cv.json> <out.pdf>` → HTML + PDF (headless Chrome, no dependencies) |
+| `cv/verify.mjs` | `node cv/verify.mjs <cv.json> --cover <cover.md>` → fails if a tailored CV/cover has numbers, titles, roles, terms or vetoed phrases not in `master.json` |
 | `cv/validate.mjs` | `node cv/validate.mjs [cv.json]` → schema check + what still needs the user's input |
 | `cv/extract-text.mjs` | `node cv/extract-text.mjs <file.docx\|.odt>` → plain text (PDFs are read directly) |
 | `config/search-profile.json` | Target roles, markets, priorities, score threshold, public sources (copy from the `.example`) |
@@ -22,7 +23,7 @@ AI agents that do the heavy lifting of a job search. **The user makes every deci
 scout (daily) → tailor (score ≥ threshold) → **the user approves the batch** → apply → inbox (twice a day) → prep (when an interview is confirmed).
 
 ## Non-negotiable rules
-1. **Never invent** experience, metrics, skills, titles or dates. Tailored CVs only select, reorder and rephrase what is in `master.json`. If a posting asks for something the user doesn't have, report it as a *gap*; don't add it.
+1. **Never invent** experience, metrics, skills, titles or dates. Tailored CVs only select, reorder and rephrase what is in `master.json`. If a posting asks for something the user doesn't have, report it as a *gap*; don't add it. `cv/verify.mjs` must pass before a CV moves to `drafted`.
 2. **Nothing goes out without the user's explicit OK in the chat.** Applications are approved per batch (the agent moves `drafted → approved` only with that OK) and get a final OK before Submit. Emails are created as **drafts**; send only with an OK for each one.
 3. In the browser: never enter passwords, never solve CAPTCHAs, never accept new terms. If a login, CAPTCHA or verification appears, stop and tell the user. Don't automate sites whose terms forbid it; prepare the package and let the user apply.
 4. Human pace: at most `max_detail_fetches_per_run` detailed postings per run; no more than ~10 applications per day.

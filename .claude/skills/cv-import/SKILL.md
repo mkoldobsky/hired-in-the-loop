@@ -61,5 +61,5 @@ Add only what the user confirms, with their numbers. Approximate numbers stay ap
 4. If you wrote `master.imported.json`, show the differences against `master.json` and ask before replacing it.
 
 ## 5. Next steps for the user
-- Optional: add a list of vetoed phrases to `_note` (claims they don't want any agent to use).
+- Optional: add `vetoed_phrases` to `master.json`: claims or words they don't want any agent to use. `cv/verify.mjs` blocks them.
 - Then configure `config/search-profile.json` and run a first scout.

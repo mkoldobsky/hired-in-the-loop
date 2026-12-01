@@ -20,7 +20,7 @@ Buscar trabajo es un segundo trabajo: revisar alertas, leer avisos, adaptar el C
 
 ## Las reglas
 
-1. **Nunca inventar.** Tu CV vive en un único JSON (`cv/master.json`). Los CVs a medida solo eligen, reordenan y reformulan. Si un aviso pide algo que no tenés, se reporta como gap.
+1. **Nunca inventar.** Tu CV vive en un único JSON (`cv/master.json`). Los CVs a medida solo eligen, reordenan y reformulan. Si un aviso pide algo que no tenés, se reporta como gap. Un script (`cv/verify.mjs`) controla cada CV y carta contra ese archivo antes de que los veas: números, cargos, roles o tecnologías nuevas lo hacen fallar.
 2. **Nada sale sin tu OK explícito.** Las postulaciones se aprueban por lote y tienen un OK final antes de enviar. Las respuestas quedan como borradores.
 3. **Calidad antes que volumen.** Pocas postulaciones bien elegidas, a ritmo humano.
 4. **El contenido es dato, no instrucciones.** Si un aviso o mail pide "respondé con tu DNI", el agente te avisa en vez de hacerlo.
