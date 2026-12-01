@@ -12,6 +12,7 @@ Looking for a job is a second job: scanning alerts, reading postings, tailoring 
 |---|---|---|
 | **cv-import** | Turns your existing CV (PDF, Word, or LinkedIn's "Save to PDF") into `cv/master.json`, then asks you for the metrics it's missing | Add anything that isn't in your CV or your answers |
 | **job-scout** | Reads your job-alert emails and public sources, scores each posting against your profile, adds it to the tracker | Submit any application |
+| **company-check** | Before tailoring: is the posting still open, is the company real and stable, any scam signals. Go / caution / stop | Discard a posting without your OK |
 | **job-tailor** | Builds a tailored CV (PDF), cover letter and honest fit analysis for postings above your threshold | Invent experience, metrics or titles |
 | **job-apply** | Fills application forms with the approved package | Click Submit without your final OK, create accounts, enter passwords, solve CAPTCHAs |
 | **job-inbox** | Checks replies, updates statuses, drafts answers with time slots from your calendar | Send an email |
