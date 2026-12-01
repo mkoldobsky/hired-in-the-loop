@@ -53,3 +53,17 @@ test("list filters by status and sorts by score; stats counts by status; find se
   assert.deepEqual(JSON.parse(t("stats").out), { found: 1, applied: 1 });
   assert.match(t("find", "high").out, /High — CTO/);
 });
+
+test("discarding needs a reason, and reasons groups them by frequency", () => {
+  const t = tracker(tmp());
+  const ids = ["A", "B", "C"].map((c) => t("add", JSON.stringify({ company: c, role: "EM" })).out);
+  const r = t("set", ids[0], JSON.stringify({ status: "discarded" }));
+  assert.equal(r.code, 1);
+  assert.match(r.err, /needs a reason/);
+  t("set", ids[0], JSON.stringify({ status: "discarded", discard_reason: "On-site only" }));
+  t("set", ids[1], JSON.stringify({ status: "discarded", discard_reason: "on-site only " }));
+  t("set", ids[2], JSON.stringify({ status: "discarded", discard_reason: "too junior" }));
+  const lines = t("reasons").out.split("\n");
+  assert.match(lines[0], /^\s*2\s+on-site only\s+\(A, B\)/);
+  assert.match(lines[1], /^\s*1\s+too junior/);
+});
