@@ -10,16 +10,17 @@ AI agents that do the heavy lifting of a job search. **The user makes every deci
 | `cv/validate.mjs` | `node cv/validate.mjs [cv.json]` → schema check + what still needs the user's input |
 | `cv/extract-text.mjs` | `node cv/extract-text.mjs <file.docx\|.odt>` → plain text (PDFs are read directly) |
 | `config/search-profile.json` | Target roles, markets, priorities, score threshold, public sources (copy from the `.example`) |
+| `sources/redflags.mjs` | `node sources/redflags.mjs <job.md>` → scam/ghost-posting red flags in the posting text (exit 1 on high severity) |
 | `tracker/tracker.mjs` | **Memory**: CLI to add/update/list opportunities (`opportunities.jsonl`) and the activity log (`log.md`) |
 | `sources/fetch.mjs` | Reads public job sources (Himalayas, HN "Who is hiring?", Greenhouse boards) into `sources/candidates.json` |
 | `test/` | `node --test`: tests of the scripts (no dependencies). Run them after changing any script. |
 | `applications/<id>/` | One folder per opportunity: `job.md`, `cv.json`, `cv.pdf`, `cover.md`, `fit.md`, `emails.md`, `prep.md` |
-| `.claude/skills/` | The agents: `cv-import`, `job-scout`, `job-tailor`, `job-apply`, `job-inbox`, `interview-prep`, `job-status` |
+| `.claude/skills/` | The agents: `cv-import`, `job-scout`, `company-check`, `job-tailor`, `job-apply`, `job-inbox`, `interview-prep`, `job-status` |
 
 ## Pipeline
 `found → drafted → approved → applied → replied → interview → offer | rejected | discarded`
 
-scout (daily) → tailor (score ≥ threshold) → **the user approves the batch** → apply → inbox (twice a day) → prep (when an interview is confirmed).
+scout (daily) → company-check + tailor (score ≥ threshold) → **the user approves the batch** → apply → inbox (twice a day) → prep (when an interview is confirmed).
 
 ## Non-negotiable rules
 1. **Never invent** experience, metrics, skills, titles or dates. Tailored CVs only select, reorder and rephrase what is in `master.json`. If a posting asks for something the user doesn't have, report it as a *gap*; don't add it.

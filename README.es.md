@@ -12,6 +12,7 @@ Buscar trabajo es un segundo trabajo: revisar alertas, leer avisos, adaptar el C
 |---|---|---|
 | **cv-import** | Convierte tu CV actual (PDF, Word o el "Guardar en PDF" de LinkedIn) en `cv/master.json` y te pregunta las métricas que faltan | Agregar algo que no esté en tu CV o en tus respuestas |
 | **job-scout** | Lee tus alertas por mail y fuentes públicas, puntúa cada aviso contra tu perfil y lo carga en el tracker | Postularte a nada |
+| **company-check** | Antes de adaptar el CV: si el aviso sigue abierto, si la empresa es real y estable, señales de estafa. Seguir / cuidado / frenar | Descartar un aviso sin tu OK |
 | **job-tailor** | Arma CV a medida (PDF), carta y análisis de fit honesto para los avisos que superan tu umbral | Inventar experiencia, métricas o cargos |
 | **job-apply** | Completa los formularios con el paquete aprobado | Tocar Enviar sin tu OK final, crear cuentas, ingresar contraseñas, resolver CAPTCHAs |
 | **job-inbox** | Revisa respuestas, actualiza estados y redacta borradores con horarios de tu calendario | Enviar un mail |
