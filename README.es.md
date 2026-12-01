@@ -16,6 +16,7 @@ Buscar trabajo es un segundo trabajo: revisar alertas, leer avisos, adaptar el C
 | **job-apply** | Completa los formularios con el paquete aprobado | Tocar Enviar sin tu OK final, crear cuentas, ingresar contraseñas, resolver CAPTCHAs |
 | **job-inbox** | Revisa respuestas, actualiza estados y redacta borradores con horarios de tu calendario | Enviar un mail |
 | **interview-prep** | Arma un dossier: empresa, matriz de skills, gaps, respuestas STAR con tus historias reales | Inventar un ejemplo que no tenés |
+| **job-followup** | Si una postulación lleva 10 días sin respuesta, redacta un seguimiento corto (borrador en Gmail, o un mensaje de LinkedIn para vos) | Enviarlo, o insistir más de dos veces |
 | **job-status** | Embudo, aprobaciones pendientes, entrevistas, seguimientos | — |
 
 ## Las reglas
