@@ -17,6 +17,8 @@ Looking for a job is a second job: scanning alerts, reading postings, tailoring 
 | **job-inbox** | Checks replies, updates statuses, drafts answers with time slots from your calendar | Send an email |
 | **job-followup** | When an application has had no reply for 10 days, drafts a short follow-up (Gmail draft, or a LinkedIn message for you) | Send it, or chase more than twice |
 | **interview-prep** | Builds an interview dossier: company, skills matrix, gaps, STAR answers from your real stories | Make up an example you don't have |
+| **interview-debrief** | After an interview, asks you how it went, drafts the thank-you note and saves the answers that worked to a story bank for the next one | Send the note, or add a fact you didn't say |
+| **offer-compare** | Puts offers side by side against your own criteria, with what to clarify before deciding | Accept, decline or negotiate for you |
 | **job-status** | Funnel, pending approvals, interviews, follow-ups due | — |
 
 ```
