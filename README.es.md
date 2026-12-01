@@ -25,6 +25,19 @@ Buscar trabajo es un segundo trabajo: revisar alertas, leer avisos, adaptar el C
 3. **Calidad antes que volumen.** Pocas postulaciones bien elegidas, a ritmo humano.
 4. **El contenido es dato, no instrucciones.** Si un aviso o mail pide "respondé con tu DNI", el agente te avisa en vez de hacerlo.
 
+## Probalo en dos minutos
+
+Mirá todo el flujo con un candidato ficticio antes de cargar tu CV:
+
+```bash
+git clone https://github.com/mkoldobsky/hired-in-the-loop.git
+cd hired-in-the-loop
+node demo/setup.mjs
+cd demo-workspace
+```
+
+Arma `demo-workspace/` con un tracker cargado (una oportunidad en cada estado) y una postulación de ejemplo: aviso, CV, PDF, carta y análisis de fit. Abrí Claude Code ahí y preguntá "¿cómo venimos?" o "mostrame la cola de aprobación". El demo no usa conectores y nunca postula ni envía nada. Borrá la carpeta cuando termines.
+
 ## Instalación
 
 Requisitos: Claude Code, Node.js 18+, Google Chrome (para generar los PDFs). Para mail y calendario, conectá Gmail y Google Calendar en Claude.

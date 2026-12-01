@@ -32,6 +32,19 @@ found → drafted → approved → applied → replied → interview → offer |
 
 The full rule set is in [CLAUDE.md](CLAUDE.md).
 
+## Try it in two minutes
+
+See the whole flow with a fictional candidate before loading your own CV:
+
+```bash
+git clone https://github.com/mkoldobsky/hired-in-the-loop.git
+cd hired-in-the-loop
+node demo/setup.mjs
+cd demo-workspace
+```
+
+It builds `demo-workspace/` with a pre-filled tracker (one opportunity in each state) and a sample tailored application: posting, CV, PDF, cover letter and fit analysis. Open Claude Code there and ask "how are we doing?" or "show me the approval queue". The demo uses no connectors and never applies or sends anything. Delete the folder when you're done.
+
 ## Setup
 
 Requirements: [Claude Code](https://claude.com/claude-code), Node.js 18+, Google Chrome (to print PDFs). For email and calendar features, connect the Gmail and Google Calendar connectors in Claude. For filling forms, a browser tool such as Claude in Chrome.
