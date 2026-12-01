@@ -26,4 +26,5 @@ description: Builds a tailored CV (JSON + PDF), cover letter and fit analysis fo
    - Don't move on to `drafted` until it passes. Read the CV once more for what the script can't catch: two facts merged into one claim, or an inflated verb ("helped" → "led").
 7. `applications/<id>/fit.md`: strong matches, honest gaps and how to address them in an interview, plus the keyword coverage line from `cv/check.mjs`.
 8. `node tracker/tracker.mjs set <id> '{"status":"drafted","cv_pdf":"<path>","note":"CV+cover ready"}'`
-9. Show the user **the approval queue**: table with score, company, role, market, link and a one-line summary of the angle. Ask which ones they approve. Only with their explicit OK: `set <id> '{"status":"approved"}'` (or `discarded` for rejected ones).
+9. Show the user **the approval queue**: table with score, company, role, market, link and a one-line summary of the angle. Ask which ones they approve. Only with their explicit OK: `set <id> '{"status":"approved"}'`.
+   For each one they reject, ask **why** in a few words if they didn't say ("too junior", "on-site", "wrong domain", "sales role") and save it: `set <id> '{"status":"discarded","discard_reason":"<their words>"}'`. The scout learns from these.
