@@ -13,6 +13,7 @@ AI agents that do the heavy lifting of a job search. **The user makes every deci
 | `tracker/tracker.mjs` | **Memory**: CLI to add/update/list opportunities (`opportunities.jsonl`) and the activity log (`log.md`) |
 | `sources/fetch.mjs` | Reads public job sources (Himalayas, HN "Who is hiring?", Greenhouse boards) into `sources/candidates.json` |
 | `test/` | `node --test`: tests of the scripts (no dependencies). Run them after changing any script. |
+| `demo/setup.mjs` | `node demo/setup.mjs` → `demo-workspace/` with a fictional candidate and tracker, to try the flow without personal data |
 | `applications/<id>/` | One folder per opportunity: `job.md`, `cv.json`, `cv.pdf`, `cover.md`, `fit.md`, `emails.md`, `prep.md` |
 | `.claude/skills/` | The agents: `cv-import`, `job-scout`, `job-tailor`, `job-apply`, `job-inbox`, `interview-prep`, `job-status` |
 

@@ -1,0 +1,8 @@
+- 2025-12-20 09:00 · ➕ Cartwheel (fictional) — Engineering Director (demo-cartwheel-engineering-director)
+- 2026-01-05 15:00 · 🔁 Ledgerly (fictional) — VP of Engineering: approved → applied (sent after the user's final OK)
+- 2026-01-06 09:00 · 🔁 Quanta Health (fictional) — CTO: applied → rejected (automatic rejection email)
+- 2026-01-08 11:00 · 🔁 Cartwheel (fictional) — Engineering Director: applied → interview (recruiter call booked)
+- 2026-01-10 09:01 · 🔁 Gridline (fictional) — Engineering Manager: found → discarded (dealbreaker: on-site only)
+- 2026-01-12 09:00 · ➕ Northwind Labs (fictional) — Head of Platform (demo-northwind-head-of-platform)
+- 2026-01-12 09:20 · 🔁 Northwind Labs (fictional) — Head of Platform: found → drafted (CV+cover ready)
+- 2026-01-12 09:21 · scout: 2 new, 1 discarded · tailor: 1 drafted, waiting for approval
