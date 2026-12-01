@@ -64,6 +64,7 @@ Claude Code can run the agents on a schedule (for example, scout + tailor every 
 node tracker/tracker.mjs stats
 node tracker/tracker.mjs list applied interview
 node tracker/tracker.mjs find acme
+node tracker/report.mjs          # → tracker/report.html: a board of the whole pipeline, with links to each CV, fit and cover
 ```
 
 ## Tests

@@ -5,7 +5,7 @@ description: Summarizes the state of the job search from the tracker (pipeline b
 
 # job-status
 
-1. `node tracker/tracker.mjs stats` and `list`, plus the last ~20 lines of `tracker/log.md`.
+1. `node tracker/tracker.mjs stats` and `list`, plus the last ~20 lines of `tracker/log.md`. Regenerate the board with `node tracker/report.mjs` and give the user the path to `tracker/report.html`.
 2. Reply in the user's language with:
    - Funnel: found / drafted / approved / applied / replied / interview / offer / rejected.
    - **Waiting on the user**: `drafted` batches to approve, external applications pending, email drafts not sent.

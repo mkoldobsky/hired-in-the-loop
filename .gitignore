@@ -19,3 +19,4 @@ cv/*.html
 .DS_Store
 node_modules/
 .claude/settings.local.json
+tracker/report.html
