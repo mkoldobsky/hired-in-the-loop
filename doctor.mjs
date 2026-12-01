@@ -34,7 +34,8 @@ check("required", "config/search-profile.json (what you're looking for)", exists
 if (existsSync(profile)) {
   try {
     const p = JSON.parse(readFileSync(profile, "utf8"));
-    const same = readFileSync(profile, "utf8") === readFileSync(at("config", "search-profile.example.json"), "utf8");
+    const example = at("config", "search-profile.example.json");
+    const same = existsSync(example) && readFileSync(profile, "utf8") === readFileSync(example, "utf8");
     check("recommended", "search profile edited (not the example as-is)", !same, "Edit config/search-profile.json: target roles, markets, dealbreakers.");
     check("required", "search profile has roles and a score threshold", !!(p.roles?.primary?.length && p.score_threshold_tailor), "Add roles.primary and score_threshold_tailor.");
   } catch (e) { check("required", "search profile is valid JSON", false, e.message); }
