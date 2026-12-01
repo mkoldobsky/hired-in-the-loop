@@ -11,6 +11,7 @@ AI agents that do the heavy lifting of a job search. **The user makes every deci
 | `cv/extract-text.mjs` | `node cv/extract-text.mjs <file.docx\|.odt>` → plain text (PDFs are read directly) |
 | `config/search-profile.json` | Target roles, markets, priorities, score threshold, public sources (copy from the `.example`) |
 | `tracker/tracker.mjs` | **Memory**: CLI to add/update/list opportunities (`opportunities.jsonl`) and the activity log (`log.md`) |
+| `tracker/report.mjs` | `node tracker/report.mjs` → `tracker/report.html`, a static board of the pipeline (open it in a browser) |
 | `sources/fetch.mjs` | Reads public job sources (Himalayas, HN "Who is hiring?", Greenhouse boards) into `sources/candidates.json` |
 | `test/` | `node --test`: tests of the scripts (no dependencies). Run them after changing any script. |
 | `applications/<id>/` | One folder per opportunity: `job.md`, `cv.json`, `cv.pdf`, `cover.md`, `fit.md`, `emails.md`, `prep.md` |
