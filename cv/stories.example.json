@@ -1,0 +1,18 @@
+{
+  "_note": "Story bank for interviews. Copy to stories.json (git-ignored). Built by interview-debrief and reused by interview-prep. Facts only from master.json and the user's own words; every number must exist in master.json. Everything below is a fictional example.",
+  "stories": [
+    {
+      "id": "checkout-rebuild",
+      "title": "Rebuilt checkout on an event-driven architecture without stopping sales",
+      "themes": ["architecture", "reliability", "delivery"],
+      "situation": "Checkout outages during peak sales at Acme Pay (fictional).",
+      "task": "Make checkout reliable while the business kept shipping.",
+      "action": "Moved checkout to an event-driven architecture in stages, behind feature flags, with the payments and platform teams.",
+      "result": "Reached 99.95% uptime.",
+      "sources": ["acme-pay"],
+      "used_in": [],
+      "worked": true,
+      "notes": "Lead with the business risk, then the architecture."
+    }
+  ]
+}
