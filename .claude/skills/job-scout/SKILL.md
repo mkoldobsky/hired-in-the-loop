@@ -14,7 +14,8 @@ Goal: feed `tracker/opportunities.jsonl` with new, deduplicated, scored postings
    From each alert extract company, role, location/work mode and the posting URL.
 3. **Source 2 — public sources:** `node sources/fetch.mjs`. No accounts, no browser; works even if Gmail fails.
    - Reads `public_sources` from `config/search-profile.json`, dedupes against the tracker and writes new ones, with full descriptions, to `sources/candidates.json`.
-   - The filter is by title only: read each description before scoring. These don't count towards `max_detail_fetches_per_run`. Save `job.md` from `description`; `source` = himalayas | hackernews | greenhouse.
+   - Sources (each optional, set in `public_sources`): Himalayas, HN "Who is hiring?", RemoteOK, We Work Remotely, Get on Board, and company boards on Greenhouse, Lever, Ashby and Workable.
+   - The filter is by title (and location for company boards): read each description before scoring. These don't count towards `max_detail_fetches_per_run`. Save `job.md` from `description`; `source` = the candidate's `source` field. For RemoteOK, keep its URL and name it as the source.
    - "No restriction stated" does NOT mean they hire in the user's country: say so in `score_reason`.
    - If a source returns ERROR, `log` it and continue with the others.
    - Only after reviewing all of them: `node sources/fetch.mjs --mark-seen`.
