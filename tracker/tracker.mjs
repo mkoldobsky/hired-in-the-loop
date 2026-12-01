@@ -9,6 +9,10 @@
 //   node tracker/tracker.mjs find <text>               → search by company/role/url
 //   node tracker/tracker.mjs log '<message>'           → append a line to log.md
 //   node tracker/tracker.mjs stats                     → count by status
+//   node tracker/tracker.mjs due [YYYY-MM-DD]          → opportunities whose next_action_at is today (or that date) or earlier
+//
+// Follow-ups: moving to "applied" sets next_action_at = +FOLLOWUP_DAYS (default 10) unless the patch sets it.
+// Moving to replied/interview/offer/rejected/discarded clears it (the conversation is alive, or over).
 import { readFileSync, writeFileSync, appendFileSync, existsSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -29,6 +33,10 @@ const norm = (s = "") => s.toLowerCase().replace(/[^a-z0-9]/g, "");
 const stamp = () => new Date().toLocaleString("sv-SE", process.env.TRACKER_TZ ? { timeZone: process.env.TRACKER_TZ } : {}).slice(0, 16);
 const log = (msg) => appendFileSync(LOG, `- ${stamp()} · ${msg}\n`);
 const die = (m) => { console.error(m); process.exit(1); };
+const FOLLOWUP_DAYS = Number(process.env.FOLLOWUP_DAYS || 10);
+const CLOSED_OR_ACTIVE = ["replied", "interview", "offer", "rejected", "discarded"];
+const plusDays = (n, from = new Date()) => new Date(from.getTime() + n * 864e5).toISOString().slice(0, 10);
+const today = () => new Date().toLocaleString("sv-SE", process.env.TRACKER_TZ ? { timeZone: process.env.TRACKER_TZ } : {}).slice(0, 10);
 
 const [, , cmd, a, b] = process.argv;
 const rows = load();
@@ -49,6 +57,10 @@ switch (cmd) {
     const patch = JSON.parse(b);
     if (patch.status && !STATUSES.includes(patch.status)) die(`Invalid status: ${patch.status}`);
     if (patch.status && patch.status !== r.status) { r.history = [...(r.history ?? []), { at: now(), status: patch.status, note: patch.note }]; log(`🔁 ${r.company} — ${r.role}: ${r.status} → ${patch.status}${patch.note ? ` (${patch.note})` : ""}`); }
+    if (patch.status && patch.status !== r.status && !("next_action_at" in patch)) {
+      if (patch.status === "applied") patch.next_action_at = plusDays(FOLLOWUP_DAYS);
+      if (CLOSED_OR_ACTIVE.includes(patch.status)) patch.next_action_at = null;
+    }
     delete patch.note; Object.assign(r, patch, { updated: now() }); save(rows); console.log("OK"); break;
   }
   case "get": console.log(JSON.stringify(rows.find((x) => x.id === a) ?? die(`Not found: ${a}`), null, 2)); break;
@@ -60,6 +72,13 @@ switch (cmd) {
     break;
   }
   case "stats": { const c = {}; rows.forEach((r) => (c[r.status] = (c[r.status] ?? 0) + 1)); console.log(JSON.stringify(c)); break; }
+  case "due": {
+    const day = a ?? today();
+    rows.filter((r) => r.next_action_at && r.next_action_at.slice(0, 10) <= day && !["rejected", "discarded", "offer"].includes(r.status))
+      .sort((x, y) => x.next_action_at.localeCompare(y.next_action_at))
+      .forEach((r) => console.log(`${r.next_action_at.slice(0, 10)}  ${r.status.padEnd(9)}  ${r.company} — ${r.role}  followups=${r.followups ?? 0}  [${r.id}]`));
+    break;
+  }
   case "log": log(a); console.log("OK"); break;
-  default: die("Commands: add | set | get | list | find | log | stats");
+  default: die("Commands: add | set | get | list | find | log | stats | due");
 }

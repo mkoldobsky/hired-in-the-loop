@@ -10,4 +10,4 @@ description: Summarizes the state of the job search from the tracker (pipeline b
    - Funnel: found / drafted / approved / applied / replied / interview / offer / rejected.
    - **Waiting on the user**: `drafted` batches to approve, external applications pending, email drafts not sent.
    - Upcoming interviews (date, company, link to `prep.md`).
-   - `applied` more than 10 days ago with no reply → suggest a follow-up (as a draft, with OK).
+   - Follow-ups due: `node tracker/tracker.mjs due`. Offer to run `job-followup` for them (it only drafts).
