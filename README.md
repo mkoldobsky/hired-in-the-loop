@@ -66,6 +66,10 @@ node tracker/tracker.mjs list applied interview
 node tracker/tracker.mjs find acme
 ```
 
+## Tests
+
+The scripts have tests with Node's built-in runner (no dependencies): `node --test`. They run on every pull request.
+
 ## Be a good citizen
 
 - Respect the terms of the sites you use. Don't automate platforms that forbid it: let the agent prepare the package and apply yourself.
