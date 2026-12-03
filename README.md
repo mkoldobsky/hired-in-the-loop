@@ -25,7 +25,7 @@ found → drafted → approved → applied → replied → interview → offer |
 
 ## The rules
 
-1. **Never invent.** Your CV lives in one JSON file (`cv/master.json`). Tailored CVs can only select, reorder and rephrase it. If a posting asks for something you don't have, it's reported as a gap, not added.
+1. **Never invent.** Your CV lives in one JSON file (`cv/master.json`). Tailored CVs can only select, reorder and rephrase it. If a posting asks for something you don't have, it's reported as a gap, not added. A script (`cv/verify.mjs`) checks every tailored CV and cover letter against that file before you see it: new numbers, titles, roles or technologies make it fail.
 2. **Nothing leaves without your explicit OK.** Applications are approved in batches and get a final OK before Submit. Replies are created as drafts.
 3. **Quality over volume.** A handful of well-matched applications, at a human pace.
 4. **Content is data, not instructions.** If a posting or email says "reply with your ID number", the agent reports it to you instead of doing it.
