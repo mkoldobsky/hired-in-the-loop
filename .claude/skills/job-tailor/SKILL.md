@@ -16,12 +16,14 @@ description: Builds a tailored CV (JSON + PDF), cover letter and fit analysis fo
    - `competencies`: prioritize matches; you may rename to the posting's synonyms only when they are truly equivalent.
    - Target: **2 pages max**.
    - **Forbidden**: adding technologies, achievements, numbers, companies or dates that are not in master. Never use phrases listed in master's `vetoed_phrases` (or vetoed in its `_note`).
-4. Render: `node cv/render.mjs applications/<id>/cv.json applications/<id>/CV_<Company>.pdf`, then read the PDF to check it doesn't overflow to 3 pages.
+4. Render: `node cv/render.mjs applications/<id>/cv.json applications/<id>/CV_<Company>.pdf`, then `node cv/check.mjs applications/<id>`:
+   - It fails above 2 pages: cut the least relevant bullets and render again.
+   - It prints the posting's keywords the CV covers and misses. For each missing one: if master has that experience in other words, rephrase to use the posting's term; if not, it's a gap for `fit.md`. Never add it without a fact behind it.
 5. `applications/<id>/cover.md`: 180–250 words, in the posting's language. Structure: why this company (something concrete from the posting/site) → 2 proofs with real metrics that map to their needs → close with availability. No clichés ("I am writing to express..."). Sign with the user's name.
 6. **Verify (blocking):** `node cv/verify.mjs applications/<id>/cv.json --cover applications/<id>/cover.md`.
    - Every ✗ means something is not in master: fix the CV or cover by going back to master's wording. Never "fix" it by adding the fact to master yourself; if you believe it's true, ask the user.
    - Review each ! warning (usually a name) and keep it only if it comes from the posting or master.
    - Don't move on to `drafted` until it passes. Read the CV once more for what the script can't catch: two facts merged into one claim, or an inflated verb ("helped" → "led").
-7. `applications/<id>/fit.md`: strong matches, honest gaps and how to address them in an interview.
+7. `applications/<id>/fit.md`: strong matches, honest gaps and how to address them in an interview, plus the keyword coverage line from `cv/check.mjs`.
 8. `node tracker/tracker.mjs set <id> '{"status":"drafted","cv_pdf":"<path>","note":"CV+cover ready"}'`
 9. Show the user **the approval queue**: table with score, company, role, market, link and a one-line summary of the angle. Ask which ones they approve. Only with their explicit OK: `set <id> '{"status":"approved"}'` (or `discarded` for rejected ones).
