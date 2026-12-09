@@ -8,7 +8,9 @@ description: Finds new job postings (job-alert emails in Gmail + public job sour
 Goal: feed `tracker/opportunities.jsonl` with new, deduplicated, scored postings.
 
 ## Steps
-1. Read `CLAUDE.md`, `config/search-profile.json` and `node tracker/tracker.mjs stats` for context.
+1. Read `CLAUDE.md`, `config/search-profile.json`, `node tracker/tracker.mjs stats` and **`node tracker/tracker.mjs reasons`** (why the user discarded past postings).
+   - A reason that appears 2+ times is a pattern: score matching postings lower (−15 to −30) and say so in `score_reason` ("user discarded 3 similar: on-site").
+   - At 3+ times, suggest adding it to `dealbreakers` in the summary. Don't edit `search-profile.json` without the user's OK.
 2. **Source 1 — job-alert emails (Gmail connector):** search alerts from the last 2 days, e.g.
    `from:(jobalerts-noreply@linkedin.com OR jobs-noreply@linkedin.com) newer_than:2d`, plus alerts from other boards the user subscribes to (Wellfound, Remote OK, Glassdoor, local boards).
    From each alert extract company, role, location/work mode and the posting URL.
@@ -25,7 +27,7 @@ Goal: feed `tracker/opportunities.jsonl` with new, deduplicated, scored postings
    - Seniority and scope (team size, ownership) 0–20
    - Domain/skills match with `cv/master.json` 0–20
    - Market bonus from `markets_priority` (−25 to +20)
-   - Dealbreakers → score 0 and status `discarded`
+   - Dealbreakers → score 0 and status `discarded` with `discard_reason: "dealbreaker: <which>"`
 7. Add: `node tracker/tracker.mjs add '{"company":..,"role":..,"url":..,"location":..,"market":"<market from markets_priority>","source":"email-alert|himalayas|hackernews|greenhouse|...","score":N,"score_reason":"one line"}'`
    and save the description to `applications/<id>/job.md`: first line `# <Role> — <Company>`, then metadata as `- **Key:** value` lines (URL, work mode, salary if stated), then the **full description in its original language** (keyword checks compare it with the CV).
 8. Close with `node tracker/tracker.mjs log "scout: N new, M discarded"` and a short summary for the user (top 5 by score).

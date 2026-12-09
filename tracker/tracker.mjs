@@ -10,9 +10,11 @@
 //   node tracker/tracker.mjs log '<message>'           → append a line to log.md
 //   node tracker/tracker.mjs stats                     → count by status
 //   node tracker/tracker.mjs due [YYYY-MM-DD]          → opportunities whose next_action_at is today (or that date) or earlier
+//   node tracker/tracker.mjs reasons                   → why things were discarded, most frequent first (scout reads it)
 //
 // Follow-ups: moving to "applied" sets next_action_at = +FOLLOWUP_DAYS (default 10) unless the patch sets it.
 // Moving to replied/interview/offer/rejected/discarded clears it (the conversation is alive, or over).
+// Discarding needs a reason: set <id> '{"status":"discarded","discard_reason":"on-site only"}'.
 import { readFileSync, writeFileSync, appendFileSync, existsSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -56,6 +58,7 @@ switch (cmd) {
     const r = rows.find((x) => x.id === a) ?? die(`Not found: ${a}`);
     const patch = JSON.parse(b);
     if (patch.status && !STATUSES.includes(patch.status)) die(`Invalid status: ${patch.status}`);
+    if (patch.status === "discarded" && r.status !== "discarded" && !(patch.discard_reason ?? "").trim()) die('Discarding needs a reason: add "discard_reason" (a short phrase, e.g. "on-site only", "too junior", "sales role").');
     if (patch.status && patch.status !== r.status) { r.history = [...(r.history ?? []), { at: now(), status: patch.status, note: patch.note }]; log(`🔁 ${r.company} — ${r.role}: ${r.status} → ${patch.status}${patch.note ? ` (${patch.note})` : ""}`); }
     if (patch.status && patch.status !== r.status && !("next_action_at" in patch)) {
       if (patch.status === "applied") patch.next_action_at = plusDays(FOLLOWUP_DAYS);
@@ -79,6 +82,17 @@ switch (cmd) {
       .forEach((r) => console.log(`${r.next_action_at.slice(0, 10)}  ${r.status.padEnd(9)}  ${r.company} — ${r.role}  followups=${r.followups ?? 0}  [${r.id}]`));
     break;
   }
+  case "reasons": {
+    const c = new Map();
+    rows.filter((r) => r.status === "discarded" && r.discard_reason).forEach((r) => {
+      const k = r.discard_reason.trim().toLowerCase();
+      c.set(k, [...(c.get(k) ?? []), r.company]);
+    });
+    [...c.entries()].sort((x, y) => y[1].length - x[1].length).forEach(([k, cos]) => console.log(`${String(cos.length).padStart(3)}  ${k}  (${cos.slice(-3).join(", ")})`));
+    const missing = rows.filter((r) => r.status === "discarded" && !r.discard_reason).length;
+    if (missing) console.log(`  ${missing} discarded without a reason (older entries)`);
+    break;
+  }
   case "log": log(a); console.log("OK"); break;
-  default: die("Commands: add | set | get | list | find | log | stats | due");
+  default: die("Commands: add | set | get | list | find | log | stats | due | reasons");
 }
