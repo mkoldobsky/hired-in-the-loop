@@ -15,6 +15,7 @@ Looking for a job is a second job: scanning alerts, reading postings, tailoring 
 | **job-tailor** | Builds a tailored CV (PDF), cover letter and honest fit analysis for postings above your threshold | Invent experience, metrics or titles |
 | **job-apply** | Fills application forms with the approved package | Click Submit without your final OK, create accounts, enter passwords, solve CAPTCHAs |
 | **job-inbox** | Checks replies, updates statuses, drafts answers with time slots from your calendar | Send an email |
+| **job-followup** | When an application has had no reply for 10 days, drafts a short follow-up (Gmail draft, or a LinkedIn message for you) | Send it, or chase more than twice |
 | **interview-prep** | Builds an interview dossier: company, skills matrix, gaps, STAR answers from your real stories | Make up an example you don't have |
 | **job-status** | Funnel, pending approvals, interviews, follow-ups due | — |
 

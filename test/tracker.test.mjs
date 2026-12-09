@@ -53,3 +53,20 @@ test("list filters by status and sorts by score; stats counts by status; find se
   assert.deepEqual(JSON.parse(t("stats").out), { found: 1, applied: 1 });
   assert.match(t("find", "high").out, /High — CTO/);
 });
+
+test("applying schedules a follow-up; a reply clears it; due lists what's pending", () => {
+  const t = tracker(tmp());
+  const a = t("add", JSON.stringify({ company: "Acme", role: "CTO" })).out;
+  const b = t("add", JSON.stringify({ company: "Beta", role: "VP Eng" })).out;
+  t("set", a, JSON.stringify({ status: "applied" }));
+  t("set", b, JSON.stringify({ status: "applied", next_action_at: "2026-01-05" }));
+  const ra = JSON.parse(t("get", a).out);
+  const expected = new Date(Date.now() + 10 * 864e5).toISOString().slice(0, 10);
+  assert.equal(ra.next_action_at, expected);
+  assert.match(t("due", "2026-01-05").out, /Beta — VP Eng/);
+  assert.doesNotMatch(t("due", "2026-01-05").out, /Acme/);
+  assert.match(t("due", expected).out, /Acme/);
+  t("set", b, JSON.stringify({ status: "replied" }));
+  assert.equal(JSON.parse(t("get", b).out).next_action_at, null);
+  assert.equal(t("due", "2099-01-01").out.split("\n").filter(Boolean).length, 1);
+});
