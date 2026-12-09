@@ -17,6 +17,8 @@ Buscar trabajo es un segundo trabajo: revisar alertas, leer avisos, adaptar el C
 | **job-inbox** | Revisa respuestas, actualiza estados y redacta borradores con horarios de tu calendario | Enviar un mail |
 | **interview-prep** | Arma un dossier: empresa, matriz de skills, gaps, respuestas STAR con tus historias reales | Inventar un ejemplo que no tenés |
 | **job-followup** | Si una postulación lleva 10 días sin respuesta, redacta un seguimiento corto (borrador en Gmail, o un mensaje de LinkedIn para vos) | Enviarlo, o insistir más de dos veces |
+| **interview-debrief** | Después de una entrevista, te pregunta cómo fue, redacta el agradecimiento y guarda las respuestas que funcionaron en un banco de historias para la próxima | Mandar el mail, o agregar algo que no dijiste |
+| **offer-compare** | Compara ofertas según tus propios criterios, con lo que conviene aclarar antes de decidir | Aceptar, rechazar o negociar por vos |
 | **job-status** | Embudo, aprobaciones pendientes, entrevistas, seguimientos | — |
 
 ## Las reglas

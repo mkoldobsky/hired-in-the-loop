@@ -11,18 +11,19 @@ AI agents that do the heavy lifting of a job search. **The user makes every deci
 | `cv/verify.mjs` | `node cv/verify.mjs <cv.json> --cover <cover.md>` → fails if a tailored CV/cover has numbers, titles, roles, terms or vetoed phrases not in `master.json` |
 | `cv/validate.mjs` | `node cv/validate.mjs [cv.json]` → schema check + what still needs the user's input |
 | `cv/extract-text.mjs` | `node cv/extract-text.mjs <file.docx\|.odt>` → plain text (PDFs are read directly) |
+| `cv/stories.json` | Story bank for interviews (from `stories.example.json`), written by `interview-debrief`, reused by `interview-prep`. Facts only from master. |
 | `config/search-profile.json` | Target roles, markets, priorities, score threshold, public sources (copy from the `.example`) |
 | `tracker/tracker.mjs` | **Memory**: CLI to add/update/list opportunities (`opportunities.jsonl`) and the activity log (`log.md`) |
 | `tracker/funnel.mjs` | `node tracker/funnel.mjs` → conversion (applied → response → interview → offer) by source, market and score band |
 | `sources/fetch.mjs` | Reads public job sources (Himalayas, HN "Who is hiring?", Greenhouse boards) into `sources/candidates.json` |
 | `test/` | `node --test`: tests of the scripts (no dependencies). Run them after changing any script. |
 | `applications/<id>/` | One folder per opportunity: `job.md`, `cv.json`, `cv.pdf`, `cover.md`, `fit.md`, `emails.md`, `prep.md` |
-| `.claude/skills/` | The agents: `cv-import`, `job-scout`, `job-tailor`, `job-apply`, `job-inbox`, `job-followup`, `interview-prep`, `job-status` |
+| `.claude/skills/` | The agents: `cv-import`, `job-scout`, `job-tailor`, `job-apply`, `job-inbox`, `job-followup`, `interview-prep`, `interview-debrief`, `offer-compare`, `job-status` |
 
 ## Pipeline
 `found → drafted → approved → applied → replied → interview → offer | rejected | discarded`
 
-scout (daily) → tailor (score ≥ threshold) → **the user approves the batch** → apply → inbox (twice a day) → follow-up (when `next_action_at` is due, drafts only) → prep (when an interview is confirmed).
+scout (daily) → tailor (score ≥ threshold) → **the user approves the batch** → apply → inbox (twice a day) → follow-up (when `next_action_at` is due, drafts only) → prep (when an interview is confirmed) → debrief (same day, after it) → offer-compare (when there are offers).
 
 ## Non-negotiable rules
 1. **Never invent** experience, metrics, skills, titles or dates. Tailored CVs only select, reorder and rephrase what is in `master.json`. If a posting asks for something the user doesn't have, report it as a *gap*; don't add it. `cv/verify.mjs` must pass before a CV moves to `drafted`.
